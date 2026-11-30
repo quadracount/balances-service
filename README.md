@@ -54,6 +54,13 @@ Quien publica también declara las colas de los consumidores (`balances.events` 
 
 ## Tests
 
+```bash
+./scripts/coverage.sh    # en balances-service/, necesita Docker
+```
+
+Los tests usan un MongoDB y un RabbitMQ reales que Testcontainers levanta en Docker para cada corrida y borra al terminar. El script falla si el coverage queda bajo 80% (sin contar `gen/` ni `main.go`); el pipeline lo corre igual.
+
+
 Con los datos de ejemplo del grupo "Depto Los Carrera 1450" los saldos tienen que dar Martín +12.000, Camila +1.000, Sofía −5.000 y Diego −8.000, y el plan: Diego → Martín $8.000, Sofía → Martín $4.000, Sofía → Camila $1.000.
 
 ## Variables de entorno
